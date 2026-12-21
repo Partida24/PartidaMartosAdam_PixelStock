@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\CategoriaController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProducteController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -12,12 +15,25 @@ Route::get('/hola', function () {
 
 Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/home', [HomeController::class, 'index'])->name('home');
 
-Auth::routes();
+Route::get('/productes', [ProducteController::class, 'index'])->name('productes.index');
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/categories', [CategoriaController::class, 'index'])->name('categories.index');
 
-Route::get('/productes', [\App\Http\Controllers\ProducteController::class, 'index'])->name('productes.index');
+Route::middleware('auth')->group(function () {
+    Route::get('/productes', [ProducteController::class, 'index'])->name('productes.index');
+    Route::get('/categories', [CategoriaController::class, 'index'])->name('categories.index');
+    // ...i la resta de rutes de productes i categories
+});
 
-Route::get('/productes/plataforma/{plataforma}', [\App\Http\Controllers\ProducteController::class, 'index'])->name('productes.index');
+Route::get('/productes/plataforma/{plataforma}', [ProducteController::class, 'index'])->name('productes.plataforma');
+
+Route::get('/productes/categoria/{categoria}', [CategoriaController::class, 'index'])->name('productes.categoria');
+
+
+
+
+
+
+
